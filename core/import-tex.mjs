@@ -1,4 +1,5 @@
 import { newDocument, makeShape, validateDocument, PT_MM } from './document.mjs';
+import { parsePattern } from './patterns.mjs';
 import { PARTICLES, VERTICES, COMPONENTS } from './specials.mjs';
 
 function uncomment(text) {
@@ -216,9 +217,16 @@ export function importTex(source, { name = 'ソースから読み込んだ図' }
         arrow: 'none',
       },
       other = [];
+    let patternValue,
+      patternColor,
+      currentColor = '#000000';
     for (const [key, value] of opts) {
-      if (key === 'draw' || key === 'color') style.stroke = color(value);
-      else if (key === 'fill') style.fill = value === 'none' ? 'none' : color(value);
+      if (key === 'draw' || key === 'color') {
+        style.stroke = color(value);
+        if (key === 'color') currentColor = style.stroke;
+      } else if (key === 'fill') style.fill = value === 'none' ? 'none' : color(value);
+      else if (key === 'pattern') patternValue = value;
+      else if (key === 'pattern color') patternColor = color(value);
       else if (key === 'line width') style.width = length(value, PT_MM) / PT_MM;
       else if (['dashed', 'dotted'].includes(key)) style.dash = key;
       else if (['->', '<-', '<->', '-{Latex}', '{Latex}-', '{Latex}-{Latex}'].includes(key))
@@ -230,6 +238,16 @@ export function importTex(source, { name = 'ソースから読み込んだ図' }
       else if (['line cap', 'line join'].includes(key) && value === 'round') {
       } else other.push([key, value]);
     }
+    if (patternValue !== undefined) {
+      style.pattern = parsePattern(patternValue, {
+        unbrace,
+        options,
+        length,
+        fail,
+        defaultWidth: style.width,
+      });
+      style.pattern.color = patternColor || currentColor;
+    } else if (patternColor !== undefined) fail('pattern color には pattern の指定が必要です');
     return { style, other };
   };
   const readNodeLabel = (q) => {

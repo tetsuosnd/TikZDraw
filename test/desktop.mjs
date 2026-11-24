@@ -503,6 +503,134 @@ app.whenReady().then(async () => {
         }
       },
     );
+    await check(
+      'hatch presets, color, physical spacing, width and custom angle edit real shapes',
+      async () => {
+        dialog.showMessageBoxSync = () => 1;
+        wc.send('command', 'new');
+        await delay(80);
+        await setValue('作図パレット', 'basic');
+        await click('[data-tool="rect"]');
+        await drag([10, 10], [60, 45]);
+        await setValue('塗り方式', 'pattern');
+        const presets = [
+          ['northeast', 'lines', 45],
+          ['northwest', 'lines', -45],
+          ['vertical', 'lines', 90],
+          ['horizontal', 'lines', 0],
+          ['grid', 'hatch', 0],
+          ['crosshatch', 'hatch', 45],
+        ];
+        for (const [preset, kind, angle] of presets) {
+          await setValue('ハッチの種類', preset);
+          const p = (await state()).doc.elements[0].style.pattern;
+          assert.equal(p.kind, kind);
+          assert.equal(p.angle, angle);
+        }
+        await setValue('ハッチの色', '#cc4455');
+        await setValue('角度 / °', '30');
+        await setValue('ハッチ間隔 / mm', '3');
+        await setValue('ハッチ線幅 / pt', '0.6');
+        assert.deepEqual((await state()).doc.elements[0].style.pattern, {
+          kind: 'hatch',
+          color: '#cc4455',
+          angle: 30,
+          distance: 3,
+          width: 0.6,
+        });
+        assert.ok(
+          await js('document.querySelector(\'#elements rect[fill^="url(#fill-"]\')!==null'),
+        );
+        assert.ok(
+          (await js("document.querySelector('#source').textContent")).includes(
+            'Hatch[angle=30,distance=3mm,line width=0.6pt]',
+          ),
+        );
+      },
+    );
+    await check('hatches survive native project saving and TeX export/import', async () => {
+      const project = path.join(temp, 'hatches.tikzdraw'),
+        tex = path.join(temp, 'hatches.tex');
+      let expected = (await state()).doc.elements[0].style.pattern;
+      dialog.showSaveDialog = async () => ({ canceled: false, filePath: project });
+      await click('[data-action="save"]');
+      await delay(100);
+      wc.send('command', 'new');
+      await delay(80);
+      dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [project] });
+      await click('[data-action="open"]');
+      await delay(100);
+      assert.deepEqual((await state()).doc.elements[0].style.pattern, expected);
+      dialog.showSaveDialog = async () => ({ canceled: false, filePath: tex });
+      wc.send('command', 'export-tex');
+      await delay(140);
+      assert.ok((await readFile(tex, 'utf8')).includes('arrows.meta,patterns.meta'));
+      dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [tex] });
+      await click('[data-action="open"]');
+      await delay(100);
+      assert.deepEqual((await state()).doc.elements[0].style.pattern, expected);
+    });
+    await check('switching to none or solid clears the hatch and undo restores it', async () => {
+      const e = (await state()).doc.elements[0];
+      await click(`[data-layer="${e.id}"]`);
+      const expected = e.style.pattern;
+      await setValue('塗り方式', 'none');
+      assert.equal((await state()).doc.elements[0].style.pattern, undefined);
+      wc.send('command', 'undo');
+      await delay(70);
+      assert.deepEqual((await state()).doc.elements[0].style.pattern, expected);
+      await setValue('塗り方式', 'solid');
+      assert.equal((await state()).doc.elements[0].style.pattern, undefined);
+      assert.notEqual((await state()).doc.elements[0].style.fill, 'none');
+      wc.send('command', 'undo');
+      await delay(70);
+      assert.deepEqual((await state()).doc.elements[0].style.pattern, expected);
+    });
+    await check(
+      'source edits change hatch parameters and unsupported patterns leave the drawing intact',
+      async () => {
+        await click('[data-action="edit-source"]');
+        await js(
+          `(()=>{const e=document.querySelector('#source-editor');e.value=e.value.replace('angle=30,distance=3mm','angle=-30,distance=1.6mm');e.dispatchEvent(new Event('input',{bubbles:true}));})()`,
+        );
+        await click('[data-action="apply-source"]');
+        assert.equal((await state()).doc.elements[0].style.pattern.angle, -30);
+        assert.equal((await state()).doc.elements[0].style.pattern.distance, 1.6);
+        const before = (await state()).doc;
+        await click('[data-action="edit-source"]');
+        await js(
+          `(()=>{const e=document.querySelector('#source-editor');e.value=e.value.replace('pattern={Hatch[','pattern={Stars[');e.dispatchEvent(new Event('input',{bubbles:true}));})()`,
+        );
+        await click('[data-action="apply-source"]');
+        assert.deepEqual((await state()).doc, before);
+        assert.equal(await js("document.querySelector('#source-editor').hidden"), false);
+        await click('[data-action="cancel-source"]');
+      },
+    );
+    await check(
+      'all hatch geometries display together with readable inspector settings',
+      async () => {
+        const { hatchExample } = await import('../core/examples-patterns.mjs'),
+          { serializeDocument } = await import('../core/document.mjs');
+        const file = path.join(temp, 'hatch-gallery.tikzdraw');
+        await writeFile(file, serializeDocument(hatchExample()));
+        dialog.showMessageBoxSync = () => 1;
+        dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [file] });
+        await click('[data-action="open"]');
+        await delay(100);
+        await click('[data-tool="select"]');
+        await click('[data-layer="hatch-1"]');
+        if (await js("document.querySelector('#show-grid').checked")) await click('#show-grid');
+        await js("document.querySelector('#toast').classList.remove('visible')");
+        await delay(220);
+        await js('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
+        assert.equal((await state()).doc.elements.filter((e) => e.style.pattern).length, 6);
+        await writeFile(
+          path.join(root, 'test-output/hatches-desktop.png'),
+          (await wc.capturePage()).toPNG(),
+        );
+      },
+    );
     assert.deepEqual(errors, []);
     console.log(`PASS: ${passed} desktop integration checks`);
     await js('localStorage.clear()');

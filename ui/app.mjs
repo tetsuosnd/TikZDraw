@@ -29,6 +29,13 @@ import {
 import { packageExample } from '../core/examples-specials.mjs';
 import { renderSpecial } from './specials.mjs';
 import { importTex } from '../core/import-tex.mjs';
+import {
+  isFillable,
+  DEFAULT_PATTERN,
+  PATTERN_PRESETS,
+  patternPreset,
+  patternId,
+} from '../core/patterns.mjs';
 
 const $ = (selector) => document.querySelector(selector);
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -291,6 +298,29 @@ function renderDefs() {
     }),
   );
   defs.append(pattern);
+  const patterns = new Map();
+  for (const s of [...doc.elements.map((e) => e.style), style])
+    if (s.pattern) patterns.set(patternId(s.pattern), s.pattern);
+  for (const [id, p] of patterns) {
+    const d = p.distance,
+      tile = node('pattern', {
+        id,
+        width: d,
+        height: d,
+        patternUnits: 'userSpaceOnUse',
+        patternTransform: `translate(0 ${doc.page.height}) rotate(${-p.angle})`,
+      });
+    tile.append(
+      node('path', {
+        d: `M0 0H${d} M0 ${d}H${d}${p.kind === 'hatch' ? ` M0 0V${d} M${d} 0V${d}` : ''}`,
+        fill: 'none',
+        stroke: p.color,
+        'stroke-width': p.width * PT_MM,
+        'stroke-linecap': 'butt',
+      }),
+    );
+    defs.append(tile);
+  }
   for (const color of new Set([...doc.elements.map((e) => e.style.stroke), style.stroke])) {
     const marker = node('marker', {
       id: `arrow-${color.slice(1)}`,
@@ -311,7 +341,7 @@ function drawShape(e, ghost = false) {
     s = e.style,
     p = e.points;
   const attrs = {
-    fill: s.fill,
+    fill: isFillable(e.type) && s.pattern ? `url(#${patternId(s.pattern)})` : s.fill,
     stroke: s.stroke,
     'stroke-width': s.width * PT_MM,
     'stroke-linecap': 'round',
@@ -362,7 +392,7 @@ function drawShape(e, ghost = false) {
       path = `M${start.x} ${start.y} A${r} ${r} 0 ${Math.abs(delta) > 180 ? 1 : 0} ${delta > 0 ? 0 : 1} ${end.x} ${end.y}`;
   }
   if (path) {
-    body = node('path', { ...attrs, d: path, fill: e.type === 'line' ? 'none' : s.fill });
+    body = node('path', { ...attrs, d: path, fill: e.type === 'line' ? 'none' : attrs.fill });
     const hit = node('path', {
       d: path,
       fill: 'none',
@@ -577,6 +607,10 @@ function renderLayers() {
     const swatch = html('span', { class: 'layer-swatch' });
     swatch.style.color = e.style.stroke;
     swatch.style.background = e.style.fill === 'none' ? 'transparent' : e.style.fill;
+    if (isFillable(e.type) && e.style.pattern) {
+      swatch.textContent = '▧';
+      swatch.style.color = e.style.pattern.color;
+    }
     button.append(
       swatch,
       html(
@@ -766,13 +800,103 @@ function renderInspector() {
     ? list.every((e) => SPECIAL_TYPES.includes(e.type))
     : !!specialTools.find((t) => t.id === tool);
   if (!specialised) {
-    field(colors, '塗りの色', target.fill === 'none' ? '#e5f1ea' : target.fill, {
-      type: 'color',
-      change: (v) => updateStyle('fill', v),
-    });
-    check(row(appearance), '塗りなし', target.fill === 'none', (v) =>
-      updateStyle('fill', v ? 'none' : '#e5f1ea'),
-    );
+    const fillTargets = list.filter((e) => isFillable(e.type));
+    if (!list.length || fillTargets.length) {
+      const fillStyle = fillTargets[0]?.style || style;
+      const setFill = (fn) => {
+        if (list.length) change(() => fillTargets.forEach((e) => fn(e.style)));
+        else {
+          fn(style);
+          render();
+        }
+      };
+      const mode = fillStyle.pattern ? 'pattern' : fillStyle.fill === 'none' ? 'none' : 'solid';
+      field(row(appearance), '塗り方式', mode, {
+        options: [
+          ['none', '塗りなし'],
+          ['solid', '単色'],
+          ['pattern', 'ハッチパターン'],
+        ],
+        change: (value) =>
+          setFill((s) => {
+            if (value !== 'pattern') delete s.pattern;
+            if (value === 'none') s.fill = 'none';
+            else if (value === 'solid')
+              s.fill = fillStyle.fill === 'none' ? '#e5f1ea' : fillStyle.fill;
+            else {
+              s.fill = 'none';
+              s.pattern = {
+                ...DEFAULT_PATTERN,
+                ...fillStyle.pattern,
+                color: fillStyle.pattern?.color || fillStyle.stroke,
+              };
+            }
+          }),
+      });
+      if (mode === 'solid')
+        field(row(appearance), '塗りの色', fillStyle.fill, {
+          type: 'color',
+          change: (v) => setFill((s) => (s.fill = v)),
+        });
+      if (mode === 'pattern') {
+        const p = fillStyle.pattern,
+          update = (key, value) => setFill((s) => (s.pattern = { ...p, [key]: value }));
+        field(row(appearance), 'ハッチの種類', patternPreset(p), {
+          options: [
+            ...Object.entries(PATTERN_PRESETS).map(([k, v]) => [k, v.label]),
+            ['lines-custom', '線（任意角）'],
+            ['hatch-custom', '交差（任意角）'],
+          ],
+          change: (value) =>
+            setFill((s) => {
+              const preset = PATTERN_PRESETS[value];
+              s.pattern = {
+                ...p,
+                kind: preset?.kind || (value === 'hatch-custom' ? 'hatch' : 'lines'),
+                angle: preset?.angle ?? p.angle,
+              };
+            }),
+        });
+        const row1 = row(appearance);
+        field(row1, 'ハッチの色', p.color, { type: 'color', change: (v) => update('color', v) });
+        field(row1, '角度 / °', p.angle, {
+          min: -180,
+          max: 180,
+          step: 5,
+          change: (v) => update('angle', v),
+        });
+        const row2 = row(appearance);
+        field(row2, 'ハッチ間隔 / mm', p.distance, {
+          min: 0.2,
+          max: 50,
+          step: 0.2,
+          change: (v) => update('distance', v),
+        });
+        field(row2, 'ハッチ線幅 / pt', p.width, {
+          min: 0.05,
+          max: 5,
+          step: 0.05,
+          change: (v) => update('width', v),
+        });
+        const preview = node('svg', {
+          viewBox: '0 0 40 12',
+          class: 'hatch-preview',
+          'aria-label': 'ハッチのプレビュー',
+        });
+        preview.append(
+          node('rect', {
+            x: 0.1,
+            y: 0.1,
+            width: 39.8,
+            height: 11.8,
+            fill: `url(#${patternId(p)})`,
+            stroke: '#c7d3ca',
+            'stroke-width': 0.15,
+          }),
+        );
+        appearance.append(preview);
+      }
+    }
   }
   const lines = row(appearance);
   field(lines, '線幅 / pt', target.width, {

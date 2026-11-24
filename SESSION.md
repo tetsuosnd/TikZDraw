@@ -1,7 +1,8 @@
-# 現在状態（2026-11-21）
+# 現在状態（2026-11-24）
 
-v0.2.0 を実装した。macOS、Electron 45.4.1、日本語 UI。
+v0.3.0 を実装した。macOS、Electron 45.4.1、日本語 UI。
 通常作図に加えて tikz-feynhand / circuitikz の図形とソース読込・編集を扱う。
+領域にはハッチパターンを指定できる。
 更新した .app は `dist/TikZ Draw.app`。private remote は `tetsuosnd/TikZDraw`。
 
 ## ユーザーが承認した仕様
@@ -17,19 +18,26 @@ v0.2.0 を実装した。macOS、Electron 45.4.1、日本語 UI。
   未対応構文では図と編集中ソースを保持する。反映は 1 回の Undo で戻せる。
 - TeX の読込後の保存は .tikzdraw の保存先を尋ね、TeX ファイルへ JSON を上書きしない。
 - 旧版の通常図形ファイルを読み込める。専門図形を含む図は v0.2 以降で使う。
+- 塗り方式は「塗りなし／単色／ハッチパターン」。6 種類のプリセットと、
+  ハッチの色・角度・間隔（mm）・線幅（pt）を設定する。
+- 長方形・円・楕円・折れ線・円弧・ベジェ曲線の領域を塗れる。
+  開いた経路は始点と終点を結んだ領域を塗り、輪郭は開いた経路を保つ。
+- ハッチ設定は JSON 保存・TikZ 出力・ソース読込・Undo/Redo で保持する。
+  patterns.meta は使用時のみ指定する。旧ファイルはそのまま読める。
 
 ## 検証
 
 | 検査 | 結果 | 実測 |
 |---|---|---|
-| npm test | 24 件 PASS（旧形式・全種類・ソース往復・未対応構文・小用紙等） | 0.411 s |
-| npm run test:desktop | 20 件 PASS（従来 12 件＋専門図形・表示設定・読込・反映・取消・Close） | 12.137 s |
-| npm run test:tex | 10 件 PASS（通常・日本語・本文読込・専門図形・混在・全種類・ソース編集後・日本語混在） | 各 0.53–2.48 s |
-| npm run build:mac | .app 生成・ad-hoc 署名検証 | 1.721 s |
-| 完成した .app の起動検査 | 同梱ファイル・sandbox・KaTeX・IPC を確認 | 2.738 s |
+| npm test | 33 件 PASS（従来 24 件＋ハッチの独立性・全形状・ソース往復・不正設定等） | 0.274 s |
+| npm run test:desktop | 25 件 PASS（従来 20 件＋ハッチの操作・保存・出力・反映・取消・表示） | 17.146 s |
+| npm run test:tex | 12 件 PASS（従来 10 件＋全ハッチ・日本語ハッチ） | 全体 10.402 s |
+| npm run build:mac | .app 生成・ad-hoc 署名検証 | 1.295 s |
+| 完成した .app の起動検査 | 同梱ファイル・sandbox・KaTeX・IPC を確認、version 0.3.0 | 2.495 s |
 | npm run format:check | PASS | — |
 
 TeX 出力はエラー・Overfull・Missing character を検査し、Poppler で表示も確認した。
+6 種類のハッチを画面と英語・日本語 PDF で確認した。
 検証用画像は test-output/、代表画面は assets/、生成 PDF と出力例は examples/。
 
 ## 対応範囲

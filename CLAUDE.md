@@ -18,6 +18,8 @@ Node.js 22.12 以上で `npm ci`、`npm start`。`npm run build:mac` で
 | `core/document.mjs` | 保存形式の検証・座標操作・TikZ 生成 |
 | `core/specials.mjs` | 専門図形の選択肢・検証・出力・幾何補助 |
 | `core/import-tex.mjs` | 対応する TeX 構文を図形へ戻すパーサ |
+| `core/patterns.mjs` | ハッチのプリセット・検証・出力・読込 |
+| `core/examples-patterns.mjs` | 全ハッチと対応する領域の作図例 |
 | `core/examples-specials.mjs` | Feynman 図・回路図・混在図の作図例 |
 | `desktop/main.mjs` | ネイティブダイアログ・ファイル保存・メニュー |
 | `desktop/preload.cjs` | 限定した IPC API |

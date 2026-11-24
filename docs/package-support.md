@@ -1,4 +1,4 @@
-# パッケージとソース読込（v0.2）
+# パッケージとソース読込（v0.3）
 
 ## 作図と TeX 出力
 
@@ -31,6 +31,7 @@
 | 通常図形 | 直線・折れ線、rectangle、circle の radius、ellipse の x/y radius、arc、controls によるベジェ曲線 |
 | 文字 | 出力と同じ node 設定、`\fontsize`、通常文字のエスケープ、`$…$` の数式 |
 | 色・線 | HTML 色定義、基本の色名、線幅・破線・点線・対応する Latex 矢印 |
+| ハッチ | patterns.meta の Lines / Hatch、angle・distance・line width・pattern color |
 | FeynHand | 本アプリが出力する長い粒子名、数値位置の vertex、直線 to または controls の propag、粒子名・mom/revmom |
 | CircuiTikZ | 対応する部品の to、ラベル・電圧・電流・invert・端子、米式／欧式の scope と bipoles/length |
 | 記号 | 本アプリが出力する頂点、接地、接続点 |
@@ -46,6 +47,19 @@
 未保存ソースも終了時の保存確認・ドラフト復元の対象です。
 `.tex` / `.tikz` を読み込んだ後の「保存」は `.tikzdraw` への保存先を尋ねます。
 
+## ハッチの設定と出力
+
+塗り方式の「ハッチパターン」は、長方形・円・楕円・折れ線・円弧・ベジェ曲線で使えます。
+6 種類のプリセットは Lines または Hatch の角度違いとして保存し、任意の角度にも変更できます。
+角度は −180～180 度、間隔は 0.2～50 mm、線幅は 0.05～5 pt、色は HTML RGB です。
+開いた経路の塗りは始点と終点を結んだ領域です。輪郭は開いた経路のままです。
+
+出力例は `pattern={Lines[angle=45,distance=2mm,line width=0.4pt]},pattern color=td0`。
+ハッチ使用時は `\usetikzlibrary{arrows.meta,patterns.meta}` を指定します。
+単体 TeX は自動指定し、TikZ の断片では冒頭コメントへ必要なライブラリを示します。
+ソース上の色・角度・間隔・線幅を変えて読み戻せます。未対応のパターン名や設定は拒否します。
+画面と PDF では線の始まる位置や細線の見え方が異なる場合があります。
+
 ## 表示と検証
 
 SVG の波線・コイル・記号・ラベルは編集用の概略です。実 TeX の描画とは
@@ -60,4 +74,5 @@ SVG の波線・コイル・記号・ラベルは編集用の概略です。実 
 
 - [TikZ-FeynHand 公式](https://ctan.org/pkg/tikz-feynhand)と同梱 userguide：§2 の頂点・伝播線・ラベルと運動量・表示設定。
 - [CircuiTikZ 公式](https://ctan.org/pkg/circuitikz)と同梱 manual：package options、bipoles、labels、currents and voltages、terminals。
+- [PGF/TikZ 公式マニュアルの Patterns](https://tikz.dev/library-patterns)：patterns.meta の Lines / Hatch。同梱 `pgflibrarypatterns.meta.code.tex` でも寸法と角度の指定を確認しています。
 - 導入済みの資料は `texdoc -l -I tikz-feynhand` / `texdoc -l -I circuitikz` で一覧表示できます。

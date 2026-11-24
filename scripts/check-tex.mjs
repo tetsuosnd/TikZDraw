@@ -31,6 +31,8 @@ const jobs = [
   ]),
   ['pdflatex', 'test-output/source-edit.tex', 'test-output'],
   ['lualatex', 'examples/japanese-packages.tex', 'examples'],
+  ['pdflatex', 'examples/hatches.tex', 'examples'],
+  ['lualatex', 'examples/hatches-japanese.tex', 'examples'],
 ];
 for (const [engine, file, out] of jobs) {
   const start = performance.now();

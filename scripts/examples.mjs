@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { packageExample } from '../core/examples-specials.mjs';
+import { hatchExample } from '../core/examples-patterns.mjs';
 import { PARTICLES, COMPONENTS, VERTICES } from '../core/specials.mjs';
 import {
   exampleDocument,
@@ -140,3 +141,14 @@ const japanesePackages = packageExample('mixed');
 japanesePackages.elements.find((e) => e.type === 'feynman').label = '\\text{光子}';
 japanesePackages.elements.find((e) => e.type === 'circuit').label = '\\text{電源}';
 await writeFile(`${out}japanese-packages.tex`, exportTex(japanesePackages));
+for (const [name, doc] of [
+  ['hatches', hatchExample()],
+  ['hatches-japanese', hatchExample(true)],
+]) {
+  for (const [ext, source] of [
+    ['tikzdraw', serializeDocument(doc)],
+    ['tikz', exportTikz(doc)],
+    ['tex', exportTex(doc)],
+  ])
+    await writeFile(`${out}${name}.${ext}`, source);
+}
