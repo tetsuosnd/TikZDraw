@@ -1,9 +1,13 @@
-# 現在状態（2026-11-24）
+# 現在状態（2026-12-03）
 
 v0.3.0 を実装した。macOS、Electron 45.4.1、日本語 UI。
 通常作図に加えて tikz-feynhand / circuitikz の図形とソース読込・編集を扱う。
 領域にはハッチパターンを指定できる。
-更新した .app は `dist/TikZ Draw.app`。private remote は `tetsuosnd/TikZDraw`。
+更新した .app は `dist/TikZ Draw.app`。remote は `tetsuosnd/TikZDraw`。
+2026-12-03 の GitHub API 確認ではリポジトリは public。ローカルの private 表記は旧状態だった。
+v0.3.0 の配布先は https://github.com/tetsuosnd/TikZDraw/releases/tag/v0.3.0 。
+Apple Silicon・macOS 13以降用の ZIP と SHA256SUMS.txt を登録した。
+配布元ソースは 02fabf59ebc4cb029d5b1e7fdc9523410dcf9480。
 
 ## ユーザーが承認した仕様
 

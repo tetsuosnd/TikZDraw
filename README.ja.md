@@ -11,7 +11,11 @@ v0.3 では、領域をハッチパターンで塗りつぶせます。
 
 ## はじめに
 
-macOS 版は `dist/TikZ Draw.app` を Finder で開きます。
+macOS 版は [GitHub Releases](https://github.com/tetsuosnd/TikZDraw/releases/latest) の
+`TikZ-Draw-0.3.0-macOS-arm64.zip` をダウンロードして展開し、`TikZ Draw.app` を開きます。
+Apple Silicon（M1以降）、macOS 13以降用です。Developer ID 署名・公証は未実施のため、
+初回起動時に macOS の確認が必要な場合があります。
+ローカルでビルドした場合は `dist/TikZ Draw.app` を Finder で開きます。
 ソースから起動する場合は [開発案内](CLAUDE.md#実行と検証) を参照してください。
 
 「サンプルの図を開く」で編集を試せます。右のプロパティで数値を変更し、
