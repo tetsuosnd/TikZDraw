@@ -1,4 +1,4 @@
-# TikZ Draw Native
+# TikzDraw Native
 
 Swift / SwiftUI / AppKit / Core Graphics で実装した macOS アプリです。
 描画、図形モデル、TikZ出力、ソース読込までSwiftで動作し、アプリ実行時にNode.jsやWebViewは使いません。
@@ -15,13 +15,13 @@ Swift / SwiftUI / AppKit / Core Graphics で実装した macOS アプリです�
 native/scripts/build.sh
 ```
 
-`dist/TikZ Draw Native.app` を生成します。Apple Silicon向けです。
+`dist/TikzDraw.app` を生成します。Apple Silicon向けです。
 アイコンの原画は `assets/native-icon.png` で、ビルド時にmacOS用の `AppIcon.icns` を生成します。
 Xcodeでアイコンを更新する場合は、先に `native/scripts/update-icon.sh` を実行してください。
 スクリプトはXcode.appのDeveloperディレクトリをコマンド内で指定するため、システムのxcode-select設定を変えません。
 
 リポジトリのルートで `make install` を実行すると、Releaseビルド後に
-`/Applications/TikZ Draw Native.app` へインストールします。
+`/Applications/TikzDraw.app` へインストールします。
 保存先は `APPLICATIONS_DIR` で指定できます。既存アプリは終了してから更新します。
 署名を検証したコピーを配置し、同じbundle IDの旧版があれば退避して保持します。
 

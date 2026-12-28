@@ -13,7 +13,7 @@ struct WorkspaceView: View {
     VStack(spacing: 0) {
       HStack(spacing: 12) {
         Image(systemName: "pencil.and.outline").font(.title2).foregroundStyle(.tint)
-        Text("TikZ Draw").font(.headline)
+        Text("TikzDraw").font(.headline)
         Text("Native").font(.caption).foregroundStyle(.secondary)
         Spacer()
         Text(session.drawing.name).foregroundStyle(.secondary)

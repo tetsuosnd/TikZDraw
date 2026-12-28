@@ -1,4 +1,4 @@
-# TikZ Draw 開発案内
+# TikzDraw 開発案内
 
 Swift / SwiftUI / AppKit / Core Graphics のmacOSネイティブ作図アプリ。UI・文書は日本語、識別子は英語。
 `AGENTS.md` はこのファイルへの相対symlinkとする。
@@ -6,8 +6,8 @@ Swift / SwiftUI / AppKit / Core Graphics のmacOSネイティブ作図アプリ�
 ## 実行と検証
 
 `native/TikZDraw.xcodeproj` をXcodeで開き、Scheme「TikZDrawNative」を実行する。
-`native/scripts/build.sh` で `dist/TikZ Draw Native.app` を生成する。
-ルートで `make install` を実行すると `/Applications/TikZ Draw Native.app` へインストールする。
+`native/scripts/build.sh` で `dist/TikzDraw.app` を生成する。
+ルートで `make install` を実行すると `/Applications/TikzDraw.app` へインストールする。
 開発環境はXcode 27.3、対象はmacOS 13以降のApple Silicon。
 Xcodeの選択はコマンド内のDEVELOPER_DIRで行い、システムのxcode-select設定を変えない。
 

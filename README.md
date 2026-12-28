@@ -1,6 +1,6 @@
-<img src="assets/native-icon.png" width="96" height="96" alt="TikZ Drawのアイコン">
+<img src="assets/native-icon.png" width="96" height="96" alt="TikzDrawのアイコン">
 
-# TikZ Draw
+# TikzDraw
 
 **マウスで図を描き、LaTeX原稿で使えるTikZソースへ。**
 
@@ -9,21 +9,21 @@ WinTpicのような操作感で作図する、macOSネイティブのドロー�
 対応するTikZ / TeXソースを読み込んで図形として編集できます。
 v0.4.0からSwift・SwiftUI・AppKit・Core Graphicsによる実装になりました。
 
-[ダウンロード](https://github.com/tetsuosnd/TikZDraw/releases/tag/v0.4.1) ·
+[ダウンロード](https://github.com/tetsuosnd/TikZDraw/releases/tag/v0.4.2) ·
 [インストール](#インストール) · [作図例](examples/) · [Xcodeで開発](native/README.md)
 
-![TikZ Draw Native：ハッチ・プロパティ・TikZソースの編集画面](assets/native-hatches.png)
+![TikzDraw Native：ハッチ・プロパティ・TikZソースの編集画面](assets/native-hatches.png)
 
 ## インストール
 
 ### アプリをダウンロードする
 
-**[v0.4.1 Native / macOS arm64 をダウンロード](https://github.com/tetsuosnd/TikZDraw/releases/download/v0.4.1/TikZ-Draw-0.4.1-macOS-arm64.zip)**
+**[v0.4.2 Native / macOS arm64 をダウンロード](https://github.com/tetsuosnd/TikZDraw/releases/download/v0.4.2/TikzDraw-0.4.2-macOS-arm64.zip)**
 
 対応環境は **Apple Silicon（M1以降）、macOS 13以降** です。
-ZIPを展開し、`TikZ Draw Native.app` を「アプリケーション」フォルダへ移して開いてください。
+ZIPを展開し、`TikzDraw.app` を「アプリケーション」フォルダへ移して開いてください。
 XcodeやNode.jsは不要です。チェックサムは同じReleaseの
-[SHA256SUMS.txt](https://github.com/tetsuosnd/TikZDraw/releases/download/v0.4.1/SHA256SUMS.txt) にあります。
+[SHA256SUMS.txt](https://github.com/tetsuosnd/TikZDraw/releases/download/v0.4.2/SHA256SUMS.txt) にあります。
 
 配布版はad-hoc署名で、Developer ID署名・Appleの公証は未実施です。
 ダウンロードしたアプリの初回起動時に、macOSが起動を制限する場合があります。
@@ -40,7 +40,7 @@ cd TikZDraw
 make install
 ```
 
-インストール先は `/Applications/TikZ Draw Native.app` です。
+インストール先は `/Applications/TikzDraw.app` です。
 既存のアプリを更新する場合は、アプリを終了してから実行してください。
 同じbundle IDの旧版は退避して保持します。
 
@@ -59,7 +59,7 @@ make install APPLICATIONS_DIR="$HOME/Applications"
 | 出力ソースをPDFへコンパイル                    | 図に使うTikZ・tikz-feynhand・circuitikzなどを含むTeX環境が必要 |
 
 数式プレビューはローカルTeXで生成したPDFを表示します。
-「TikZ Draw」→「設定…」からTeXのbinディレクトリを指定できます（初期値は `/Library/TeX/texbin`）。
+「TikzDraw」→「設定…」からTeXのbinディレクトリを指定できます（初期値は `/Library/TeX/texbin`）。
 TeXが未導入の場合や数式の構文エラー時は、数式ソースを表示します。
 
 ## 主な機能
@@ -83,7 +83,7 @@ TeXが未導入の場合や数式の構文エラー時は、数式ソースを�
    単体文書の `.tex` は「ファイル」→「単体 TeX を書き出す…」で保存できます。
 
 左下の「作図例を開く」で、通常作図・ハッチ・Feynman図・回路図・混在図を試せます。
-詳しい操作はアプリの「ヘルプ」→「TikZ Draw の使い方」にあります。
+詳しい操作はアプリの「ヘルプ」→「TikzDraw の使い方」にあります。
 
 ### ハッチで領域を塗る
 
@@ -170,8 +170,8 @@ WinTpic形式の読込・変換は未対応です。
 
 | コマンド       | 内容・出力先                                           |
 | -------------- | ------------------------------------------------------ |
-| `make build`   | Release版を `dist/TikZ Draw Native.app` に生成         |
-| `make install` | ビルド後、`/Applications/TikZ Draw Native.app` に配置  |
+| `make build`   | Release版を `dist/TikzDraw.app` に生成                 |
+| `make install` | ビルド後、`/Applications/TikzDraw.app` に配置          |
 | `make test`    | Swiftの互換性検査・Releaseビルド・実アプリの操作検査   |
 | `make package` | `dist/native-release/` に配布用ZIPとチェックサムを生成 |
 

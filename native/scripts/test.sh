@@ -7,5 +7,5 @@ if [[ -z "${DEVELOPER_DIR:-}" && -d /Applications/Xcode.app/Contents/Developer ]
 fi
 swift test --package-path "$native_root"
 "$native_root/scripts/build.sh"
-"$project_root/dist/TikZ Draw Native.app/Contents/MacOS/TikZ Draw" \
+"$project_root/dist/TikzDraw.app/Contents/MacOS/TikzDraw" \
   --self-test "$project_root/test-output/native-integration"

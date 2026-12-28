@@ -59,7 +59,7 @@ extension UTType {
       styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false
     )
     window.minSize = NSSize(width: 1100, height: 740)
-    window.title = "TikZ Draw"
+    window.title = "TikzDraw"
     window.titlebarAppearsTransparent = true
     window.center()
     let host = NSHostingView(rootView: WorkspaceView(session: session))

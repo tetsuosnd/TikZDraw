@@ -40,7 +40,7 @@ import SwiftUI
       let w = NSWindow(
         contentRect: NSRect(x: 0, y: 0, width: 500, height: 250), styleMask: [.titled, .closable],
         backing: .buffered, defer: false)
-      w.title = "TikZ Draw 設定"
+      w.title = "TikzDraw 設定"
       w.contentView = NSHostingView(rootView: NativeSettings())
       w.isReleasedWhenClosed = false
       w.center()
@@ -64,7 +64,7 @@ import SwiftUI
   }
   @objc func showHelp(_ sender: Any?) {
     let alert = NSAlert()
-    alert.messageText = "TikZ Draw の使い方"
+    alert.messageText = "TikzDraw の使い方"
     alert.informativeText =
       "左でツールを選び、用紙上でドラッグして作図します。\n\n選択：クリック／Shiftで複数選択、空白をドラッグして範囲選択。\n青い点：制御点。橙の点：円弧の端点角度。\n折れ線：クリックで点を追加し、ダブルクリックかReturnで確定。Escapeで取消。\nShift：線の角度や縦横比を拘束。Option：グリッド吸着を一時解除。\n矢印キー：1 mm移動、Shift併用で10 mm。\n\n図形を選択して右でプロパティを変更します。\nFeynman図・回路図は「追加パレット…」で表示できます。\nソースを編集する場合は「図に反映」で変更を確定します。\n\n保存：⌘S、TikZ出力：⌘E、単体TeX出力：⌘⇧E。"
     alert.runModal()
@@ -88,15 +88,15 @@ import SwiftUI
       i.target = target
       m.addItem(i)
     }
-    let app = menu("TikZ Draw")
-    item(app, "TikZ Draw について", #selector(NSApplication.orderFrontStandardAboutPanel(_:)))
+    let app = menu("TikzDraw")
+    item(app, "TikzDraw について", #selector(NSApplication.orderFrontStandardAboutPanel(_:)))
     app.addItem(.separator())
     item(app, "設定…", #selector(showSettings(_:)), ",", target: self)
     app.addItem(.separator())
-    item(app, "TikZ Draw を隠す", #selector(NSApplication.hide(_:)), "h")
+    item(app, "TikzDraw を隠す", #selector(NSApplication.hide(_:)), "h")
     item(app, "すべて表示", #selector(NSApplication.unhideAllApplications(_:)))
     app.addItem(.separator())
-    item(app, "TikZ Draw を終了", #selector(NSApplication.terminate(_:)), "q")
+    item(app, "TikzDraw を終了", #selector(NSApplication.terminate(_:)), "q")
     let file = menu("ファイル")
     item(file, "新規", #selector(NSDocumentController.newDocument(_:)), "n")
     item(file, "開く…", #selector(NSDocumentController.openDocument(_:)), "o")
@@ -128,7 +128,7 @@ import SwiftUI
     item(window, "すべてを手前に", #selector(NSApplication.arrangeInFront(_:)))
     NSApp.windowsMenu = window
     let help = menu("ヘルプ")
-    item(help, "TikZ Draw の使い方", #selector(showHelp(_:)), target: self)
+    item(help, "TikzDraw の使い方", #selector(showHelp(_:)), target: self)
     NSApp.helpMenu = help
     NSApp.mainMenu = main
   }

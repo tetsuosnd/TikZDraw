@@ -1,5 +1,11 @@
 # 現在状態（2026-12-28）
 
+v0.4.2ではアプリ名をユーザー指定のTikzDraw.appへ統一した。
+表示名、メニュー、Xcodeの成果物名、インストール先、配布ZIPを揃え、内部のbundle IDと設定保存先は維持する。
+インストール先は /Applications/TikzDraw.app、配布先は https://github.com/tetsuosnd/TikZDraw/releases/tag/v0.4.2 。
+改名後のSwift検査7件と実操作25項目はPASS。日本語数式はLuaLaTeXのフォント名DB初期化が20秒の上限を超えたため未完了。
+エンジンのログで初期化処理を確認した。改名に伴う数式コードの変更はなく、時間上限も変更していない。
+
 v0.4.1では、ユーザーが選択したA案（ベジェ曲線と制御点）をアプリアイコンに採用した。
 原画はassets/native-icon.png。ビルド時に標準サイズのICNSを生成する。
 配布先は https://github.com/tetsuosnd/TikZDraw/releases/tag/v0.4.1 。

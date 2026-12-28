@@ -10,6 +10,6 @@ xcodebuild -project "$native_root/TikZDraw.xcodeproj" -scheme TikZDrawNative \
   -configuration Release -derivedDataPath "$native_root/build" -arch arm64 build
 mkdir -p "$project_root/dist"
 # ditto preserves framework symlinks and executable permissions.
-ditto "$native_root/build/Build/Products/Release/TikZ Draw.app" "$project_root/dist/TikZ Draw Native.app"
-codesign --verify --deep --strict "$project_root/dist/TikZ Draw Native.app"
-printf 'Generated: %s\n' "$project_root/dist/TikZ Draw Native.app"
+ditto "$native_root/build/Build/Products/Release/TikzDraw.app" "$project_root/dist/TikzDraw.app"
+codesign --verify --deep --strict "$project_root/dist/TikzDraw.app"
+printf 'Generated: %s\n' "$project_root/dist/TikzDraw.app"
