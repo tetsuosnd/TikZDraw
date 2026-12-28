@@ -1,28 +1,36 @@
 # 設計判断
 
-- Electron を採用する（ユーザー指定）。SVG と素の ES modules で構成し、UI のビルド工程を省く。
-- 作図モデルを唯一の正本とし、SVG と TikZ の両方をそこから生成する。
-  座標は左上原点の mm。TikZ 出力時に用紙高さから y を引いて数学の座標系へ変換する。
-- 線幅・文字サイズは TeX pt。SVG へは 25.4 / 72.27 mm に換算する。
-- ハッチは通常図形の style.pattern に種類・色・角度・間隔（mm）・線幅（pt）を保持する。
-  SVG の userSpaceOnUse と PGF patterns.meta の Lines / Hatch に同じ物理寸法を渡す。
-  SVG は y が下向きなので描画時に角度を反転する。位相や細線のラスタライズには差がある。
-  patterns.meta は使用時のみ指定し、旧ファイルに pattern フィールドを強制追加しない。
-- 再編集用 JSON と出力用 TikZ は用途を分ける。v0.2 は明示的な数値座標の対応構文だけを逆解析する。
-  JSON をコメントへ埋め込んで読む方式は採用せず、変更されたソースを直接解析する。
-  未対応の構文は図を変えずに拒否し、解析が成功してから 1 回の Undo 対象として反映する。
-- 数式の編集時表示にはローカルの KaTeX を使い、ソースはそのまま TeX に渡す。
-  KaTeX と TeX の対応範囲・字形は同一ではない。出力の最終確認は実 TeX で行う。
-- ウインドウは sandbox・contextIsolation を有効にし Node integration を無効にする。
-  ファイルへのアクセスはメインプロセスがネイティブダイアログで選んだ場所に限る。
-  外部コンテンツ・外部通信は使わない。
-- 英数字の単体 TeX は pdflatex、日本語を含むときは LuaLaTeX と luatexja を選ぶ。
-- macOS の .app はローカル検証用。署名・公証と Windows 版の配布確認は別途必要。
-- 通常作図を初期表示にし、専門パレットはユーザーが個別に有効にする。
-  非表示でも既存の専門図形の描画・編集・出力を妨げない。
-- 新しい図形も format version 1 の検証済みフィールドとして保存する。v0.1 の通常図形は読める。
-  新図形を含むファイルを古いアプリで読み込むことは対象外。
-- FeynHand では `draw=...` が粒子スタイルの `draw=none` を上書きし、破線等の下に実線が出る。
-  `color=...` と `\feynhandlinesize` で色と線幅を指定し、パッケージ固有の postaction を保つ。
-- 電圧の規約を RP に固定し、部品自体の反転は `invert` で保持する。
-  専門記号の SVG は編集用の概略表示で、実 TeX の描画との同一性は主張しない。
+- v0.4はSwift / SwiftUI / AppKitで全面的に実装する。Xcodeの通常のmacOSアプリとしてビルドする。
+  NSViewRepresentableでSwiftUIへAppKitの作図キャンバスを組み込み、Core Graphicsで描画する。
+- 図形モデルは値型のSwift構造体。Codableでformat version 1の `.tikzdraw` を読み書きする。
+  座標は左上原点のmm、線幅・文字サイズはTeX pt（25.4 / 72.27 mm）。
+  TikZ出力時には用紙高さからyを引いて数学の座標へ変換する。
+- Swift版のTikZ出力と旧版の出力を、6作図例と全種類41図形の基準例でバイト単位で照合する。
+  旧JavaScriptは参照用に残すが、アプリ・通常ビルド・Swift検査の実行には不要。
+- ファイルの管理はNSDocument、Undo/RedoはUndoManagerを使う。編集単位の前後の文書を保持する。
+  ドラッグ中はプレビューとし、確定時だけUndoへ登録する。Escapeは途中の変更を戻す。
+- TeXの読込はSwiftの字句解析・均衡した括弧の解析で行う。エンジンでは実行しない。
+  対応する数値座標と明示経路を直接読み取り、未知の構文は元の図とソースを保ったまま拒否する。
+  TikZコメントにJSONを隠す方式は採らない。
+- 未反映ソースは `.tikzdraw` の任意フィールド `nativeSourceDraft` にkindとtextを保存する。
+  保存・自動保存は下書きを図に反映しない。次回読込時に編集状態へ復元する。
+  旧アプリは図形部分を読めるが、この下書きは復元できない。
+  クラッシュ時用にもApplication Supportへ図と下書きの復旧データを保存する。
+- `.tex` / `.tikz` を開いた場合は新しい未保存文書を作り、元のソースをJSONで上書きしない。
+- 数式表示はローカルのpdfLaTeX、非ASCII文字があればLuaLaTeXとluatexjaを使い、PDFをネイティブ描画する。
+  非同期キューとメモリキャッシュを使用する。TeX未導入・構文エラー時は編集可能なソースを表示する。
+  通常作図・保存・TeX出力にはTeX環境は必須にしない。
+- 数式のエンジン起動はFoundation.Processから行い、shell escapeを無効にする。
+  各処理の作業フォルダを分離し、openin_any/openout_anyをpに制限し、20秒で打ち切る。
+- 通常作図が初期表示。専門パレットの表示は個別のローカル設定で、非表示でも既存の図形を保持する。
+- ハッチは種類・色・角度・間隔（mm）・線幅（pt）を保持し、Core Graphicsとpatterns.metaへ同じ値を渡す。
+  y軸の違いを角度へ反映する。patterns.metaは使う場合のみ指定する。
+- FeynHandはcolorとfeynhandlinesizeで設定する。粒子スタイルのdraw=noneをdrawで上書きしない。
+  回路の電圧方向はRP規約、部品の反転はinvertとして保持する。
+- 専門記号と波線の画面表示は概略。編集画面からのPDFも同じ概略表示。
+  最終的なTeXの描画は書き出したソースをコンパイルして確認する。
+- ローカル配布はad-hoc署名。Developer ID署名・公証とIntel/Windows配布は別途の作業とする。
+
+参照：[SwiftUIとAppKitの連携](https://developer.apple.com/documentation/swiftui/nsviewrepresentable)、
+[NSDocument](https://developer.apple.com/documentation/appkit/nsdocument)、
+[Core Graphics](https://developer.apple.com/documentation/coregraphics)。

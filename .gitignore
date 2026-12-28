@@ -8,3 +8,8 @@ test-output/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+native/.build/
+native/.swiftpm/
+native/build/
+*.xcuserstate
+xcuserdata/

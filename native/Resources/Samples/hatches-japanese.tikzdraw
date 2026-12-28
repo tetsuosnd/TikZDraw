@@ -1,0 +1,324 @@
+{
+  "format": "tikz-draw",
+  "version": 1,
+  "name": "ハッチパターン",
+  "page": {
+    "width": 160,
+    "height": 100,
+    "grid": 5
+  },
+  "elements": [
+    {
+      "id": "hatch-1",
+      "type": "rect",
+      "points": [
+        {
+          "x": 10,
+          "y": 10
+        },
+        {
+          "x": 50,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none",
+        "pattern": {
+          "kind": "lines",
+          "color": "#263544",
+          "angle": 45,
+          "distance": 2,
+          "width": 0.4
+        }
+      }
+    },
+    {
+      "id": "hatch-label-1",
+      "type": "text",
+      "points": [
+        {
+          "x": 30,
+          "y": 47
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "text": "右上がり斜線",
+      "math": false,
+      "fontSize": 10,
+      "anchor": "center"
+    },
+    {
+      "id": "hatch-2",
+      "type": "circle",
+      "points": [
+        {
+          "x": 80,
+          "y": 25
+        },
+        {
+          "x": 95,
+          "y": 25
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none",
+        "pattern": {
+          "kind": "lines",
+          "color": "#226b61",
+          "angle": -45,
+          "distance": 2,
+          "width": 0.4
+        }
+      }
+    },
+    {
+      "id": "hatch-label-2",
+      "type": "text",
+      "points": [
+        {
+          "x": 80,
+          "y": 47
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "text": "右下がり斜線",
+      "math": false,
+      "fontSize": 10,
+      "anchor": "center"
+    },
+    {
+      "id": "hatch-3",
+      "type": "ellipse",
+      "points": [
+        {
+          "x": 110,
+          "y": 10
+        },
+        {
+          "x": 150,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none",
+        "pattern": {
+          "kind": "lines",
+          "color": "#263544",
+          "angle": 90,
+          "distance": 2,
+          "width": 0.4
+        }
+      }
+    },
+    {
+      "id": "hatch-label-3",
+      "type": "text",
+      "points": [
+        {
+          "x": 130,
+          "y": 47
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "text": "縦線",
+      "math": false,
+      "fontSize": 10,
+      "anchor": "center"
+    },
+    {
+      "id": "hatch-4",
+      "type": "polyline",
+      "points": [
+        {
+          "x": 10,
+          "y": 90
+        },
+        {
+          "x": 30,
+          "y": 60
+        },
+        {
+          "x": 50,
+          "y": 90
+        },
+        {
+          "x": 10,
+          "y": 90
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none",
+        "pattern": {
+          "kind": "lines",
+          "color": "#226b61",
+          "angle": 0,
+          "distance": 2,
+          "width": 0.4
+        }
+      }
+    },
+    {
+      "id": "hatch-label-4",
+      "type": "text",
+      "points": [
+        {
+          "x": 30,
+          "y": 96
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "text": "横線",
+      "math": false,
+      "fontSize": 10,
+      "anchor": "center"
+    },
+    {
+      "id": "hatch-5",
+      "type": "arc",
+      "points": [
+        {
+          "x": 80,
+          "y": 85
+        },
+        {
+          "x": 95,
+          "y": 85
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none",
+        "pattern": {
+          "kind": "hatch",
+          "color": "#263544",
+          "angle": 0,
+          "distance": 2,
+          "width": 0.4
+        }
+      },
+      "startAngle": 0,
+      "endAngle": 180
+    },
+    {
+      "id": "hatch-label-5",
+      "type": "text",
+      "points": [
+        {
+          "x": 80,
+          "y": 96
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "text": "格子",
+      "math": false,
+      "fontSize": 10,
+      "anchor": "center"
+    },
+    {
+      "id": "hatch-6",
+      "type": "bezier",
+      "points": [
+        {
+          "x": 110,
+          "y": 85
+        },
+        {
+          "x": 110,
+          "y": 55
+        },
+        {
+          "x": 150,
+          "y": 55
+        },
+        {
+          "x": 150,
+          "y": 85
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none",
+        "pattern": {
+          "kind": "hatch",
+          "color": "#226b61",
+          "angle": 45,
+          "distance": 2,
+          "width": 0.4
+        }
+      }
+    },
+    {
+      "id": "hatch-label-6",
+      "type": "text",
+      "points": [
+        {
+          "x": 130,
+          "y": 96
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "text": "交差ハッチ",
+      "math": false,
+      "fontSize": 10,
+      "anchor": "center"
+    }
+  ]
+}

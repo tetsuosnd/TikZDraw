@@ -1,0 +1,1097 @@
+{
+  "format": "tikz-draw",
+  "version": 1,
+  "name": "Native compatibility catalog",
+  "page": {
+    "width": 200,
+    "height": 200,
+    "grid": 5
+  },
+  "elements": [
+    {
+      "id": "catalog-0",
+      "type": "line",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#cc4455",
+        "fill": "none",
+        "width": 1.2,
+        "dash": "dashed",
+        "arrow": "both"
+      }
+    },
+    {
+      "id": "catalog-1",
+      "type": "rect",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#cc4455",
+        "fill": "#eff7f5",
+        "width": 1.2,
+        "dash": "dashed",
+        "arrow": "both"
+      }
+    },
+    {
+      "id": "catalog-2",
+      "type": "rect",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none",
+        "pattern": {
+          "kind": "lines",
+          "color": "#226b61",
+          "angle": -27,
+          "distance": 3.2,
+          "width": 0.7
+        }
+      }
+    },
+    {
+      "id": "catalog-3",
+      "type": "circle",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#cc4455",
+        "fill": "#eff7f5",
+        "width": 1.2,
+        "dash": "dashed",
+        "arrow": "both"
+      }
+    },
+    {
+      "id": "catalog-4",
+      "type": "circle",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none",
+        "pattern": {
+          "kind": "lines",
+          "color": "#226b61",
+          "angle": -27,
+          "distance": 3.2,
+          "width": 0.7
+        }
+      }
+    },
+    {
+      "id": "catalog-5",
+      "type": "ellipse",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#cc4455",
+        "fill": "#eff7f5",
+        "width": 1.2,
+        "dash": "dashed",
+        "arrow": "both"
+      }
+    },
+    {
+      "id": "catalog-6",
+      "type": "ellipse",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none",
+        "pattern": {
+          "kind": "lines",
+          "color": "#226b61",
+          "angle": -27,
+          "distance": 3.2,
+          "width": 0.7
+        }
+      }
+    },
+    {
+      "id": "catalog-7",
+      "type": "arc",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#cc4455",
+        "fill": "#eff7f5",
+        "width": 1.2,
+        "dash": "dashed",
+        "arrow": "both"
+      },
+      "startAngle": -75,
+      "endAngle": 210
+    },
+    {
+      "id": "catalog-8",
+      "type": "arc",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none",
+        "pattern": {
+          "kind": "lines",
+          "color": "#226b61",
+          "angle": -27,
+          "distance": 3.2,
+          "width": 0.7
+        }
+      },
+      "startAngle": 0,
+      "endAngle": 180
+    },
+    {
+      "id": "catalog-9",
+      "type": "bezier",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 30,
+          "y": 50
+        },
+        {
+          "x": 50,
+          "y": 10
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#cc4455",
+        "fill": "#eff7f5",
+        "width": 1.2,
+        "dash": "dashed",
+        "arrow": "both"
+      }
+    },
+    {
+      "id": "catalog-10",
+      "type": "bezier",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 30,
+          "y": 50
+        },
+        {
+          "x": 50,
+          "y": 10
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none",
+        "pattern": {
+          "kind": "hatch",
+          "color": "#226b61",
+          "angle": -27,
+          "distance": 3.2,
+          "width": 0.7
+        }
+      }
+    },
+    {
+      "id": "catalog-11",
+      "type": "polyline",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        },
+        {
+          "x": 80,
+          "y": 50
+        }
+      ],
+      "style": {
+        "stroke": "#cc4455",
+        "fill": "#eff7f5",
+        "width": 1.2,
+        "dash": "dashed",
+        "arrow": "both"
+      }
+    },
+    {
+      "id": "catalog-12",
+      "type": "polyline",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        },
+        {
+          "x": 80,
+          "y": 50
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none",
+        "pattern": {
+          "kind": "lines",
+          "color": "#226b61",
+          "angle": -27,
+          "distance": 3.2,
+          "width": 0.7
+        }
+      }
+    },
+    {
+      "id": "catalog-13",
+      "type": "text",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "text": "50% & A_B {x} \\ path\nline 2",
+      "math": false,
+      "fontSize": 16,
+      "anchor": "east"
+    },
+    {
+      "id": "catalog-14",
+      "type": "text",
+      "points": [
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "text": "\\frac{a_1}{b^{2}}",
+      "math": true,
+      "fontSize": 12,
+      "anchor": "west"
+    },
+    {
+      "id": "catalog-15",
+      "type": "feynman",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 20,
+          "y": 65
+        },
+        {
+          "x": 60,
+          "y": 65
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#226b61",
+        "fill": "none",
+        "width": 1.2,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "particle": "fermion",
+      "label": "\\bar{f}",
+      "momentum": "k-q",
+      "labelSide": "right",
+      "momentumSide": "left",
+      "momentumReverse": true
+    },
+    {
+      "id": "catalog-16",
+      "type": "feynman",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 20,
+          "y": 65
+        },
+        {
+          "x": 60,
+          "y": 65
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#226b61",
+        "fill": "none",
+        "width": 1.2,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "particle": "anti fermion",
+      "label": "\\bar{f}",
+      "momentum": "k-q",
+      "labelSide": "right",
+      "momentumSide": "left",
+      "momentumReverse": true
+    },
+    {
+      "id": "catalog-17",
+      "type": "feynman",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 20,
+          "y": 65
+        },
+        {
+          "x": 60,
+          "y": 65
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#226b61",
+        "fill": "none",
+        "width": 1.2,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "particle": "scalar",
+      "label": "\\bar{f}",
+      "momentum": "k-q",
+      "labelSide": "right",
+      "momentumSide": "left",
+      "momentumReverse": true
+    },
+    {
+      "id": "catalog-18",
+      "type": "feynman",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 20,
+          "y": 65
+        },
+        {
+          "x": 60,
+          "y": 65
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#226b61",
+        "fill": "none",
+        "width": 1.2,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "particle": "photon",
+      "label": "\\bar{f}",
+      "momentum": "k-q",
+      "labelSide": "right",
+      "momentumSide": "left",
+      "momentumReverse": true
+    },
+    {
+      "id": "catalog-19",
+      "type": "feynman",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 20,
+          "y": 65
+        },
+        {
+          "x": 60,
+          "y": 65
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#226b61",
+        "fill": "none",
+        "width": 1.2,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "particle": "gluon",
+      "label": "\\bar{f}",
+      "momentum": "k-q",
+      "labelSide": "right",
+      "momentumSide": "left",
+      "momentumReverse": true
+    },
+    {
+      "id": "catalog-20",
+      "type": "feynman",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 20,
+          "y": 65
+        },
+        {
+          "x": 60,
+          "y": 65
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#226b61",
+        "fill": "none",
+        "width": 1.2,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "particle": "ghost",
+      "label": "\\bar{f}",
+      "momentum": "k-q",
+      "labelSide": "right",
+      "momentumSide": "left",
+      "momentumReverse": true
+    },
+    {
+      "id": "catalog-21",
+      "type": "vertex",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "vertexStyle": "dot",
+      "size": 3,
+      "label": "v"
+    },
+    {
+      "id": "catalog-22",
+      "type": "vertex",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "vertexStyle": "ringdot",
+      "size": 3,
+      "label": "v"
+    },
+    {
+      "id": "catalog-23",
+      "type": "vertex",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "vertexStyle": "crossdot",
+      "size": 3,
+      "label": "v"
+    },
+    {
+      "id": "catalog-24",
+      "type": "vertex",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "vertexStyle": "blob",
+      "size": 3,
+      "label": "v"
+    },
+    {
+      "id": "catalog-25",
+      "type": "circuit",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "component": "R",
+      "standard": "european",
+      "size": 14,
+      "label": "R_1",
+      "voltage": "U",
+      "current": "I",
+      "labelSide": "right",
+      "invert": true,
+      "terminals": "o-*"
+    },
+    {
+      "id": "catalog-26",
+      "type": "circuit",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "component": "C",
+      "standard": "european",
+      "size": 14,
+      "label": "R_1",
+      "voltage": "U",
+      "current": "I",
+      "labelSide": "right",
+      "invert": true,
+      "terminals": "o-*"
+    },
+    {
+      "id": "catalog-27",
+      "type": "circuit",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "component": "L",
+      "standard": "european",
+      "size": 14,
+      "label": "R_1",
+      "voltage": "U",
+      "current": "I",
+      "labelSide": "right",
+      "invert": true,
+      "terminals": "o-*"
+    },
+    {
+      "id": "catalog-28",
+      "type": "circuit",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "component": "V",
+      "standard": "european",
+      "size": 14,
+      "label": "R_1",
+      "voltage": "U",
+      "current": "I",
+      "labelSide": "right",
+      "invert": true,
+      "terminals": "o-*"
+    },
+    {
+      "id": "catalog-29",
+      "type": "circuit",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "component": "I",
+      "standard": "european",
+      "size": 14,
+      "label": "R_1",
+      "voltage": "U",
+      "current": "I",
+      "labelSide": "right",
+      "invert": true,
+      "terminals": "o-*"
+    },
+    {
+      "id": "catalog-30",
+      "type": "circuit",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "component": "battery1",
+      "standard": "european",
+      "size": 14,
+      "label": "R_1",
+      "voltage": "U",
+      "current": "I",
+      "labelSide": "right",
+      "invert": true,
+      "terminals": "o-*"
+    },
+    {
+      "id": "catalog-31",
+      "type": "circuit",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "component": "D",
+      "standard": "european",
+      "size": 14,
+      "label": "R_1",
+      "voltage": "U",
+      "current": "I",
+      "labelSide": "right",
+      "invert": true,
+      "terminals": "o-*"
+    },
+    {
+      "id": "catalog-32",
+      "type": "circuit",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "component": "leD",
+      "standard": "european",
+      "size": 14,
+      "label": "R_1",
+      "voltage": "U",
+      "current": "I",
+      "labelSide": "right",
+      "invert": true,
+      "terminals": "o-*"
+    },
+    {
+      "id": "catalog-33",
+      "type": "circuit",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "component": "nos",
+      "standard": "european",
+      "size": 14,
+      "label": "R_1",
+      "voltage": "U",
+      "current": "I",
+      "labelSide": "right",
+      "invert": true,
+      "terminals": "o-*"
+    },
+    {
+      "id": "catalog-34",
+      "type": "circuit",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "component": "short",
+      "standard": "european",
+      "size": 14,
+      "label": "R_1",
+      "voltage": "U",
+      "current": "I",
+      "labelSide": "right",
+      "invert": true,
+      "terminals": "o-*"
+    },
+    {
+      "id": "catalog-35",
+      "type": "ground",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "rotation": 0
+    },
+    {
+      "id": "catalog-36",
+      "type": "ground",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "rotation": 90
+    },
+    {
+      "id": "catalog-37",
+      "type": "ground",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "rotation": 180
+    },
+    {
+      "id": "catalog-38",
+      "type": "ground",
+      "points": [
+        {
+          "x": 20,
+          "y": 20
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "rotation": 270
+    },
+    {
+      "id": "catalog-39",
+      "type": "junction",
+      "points": [
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "size": 2.5,
+      "open": false
+    },
+    {
+      "id": "catalog-40",
+      "type": "junction",
+      "points": [
+        {
+          "x": 60,
+          "y": 40
+        }
+      ],
+      "style": {
+        "stroke": "#263544",
+        "fill": "none",
+        "width": 0.8,
+        "dash": "solid",
+        "arrow": "none"
+      },
+      "size": 2.5,
+      "open": true
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+// !$*UTF8*$!
+{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {
+313CFBFD1D1AACA73E605BF8 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/NativePreferences.swift"; sourceTree = "<group>"; };
+AFAE7261EF73B9A2C4BC3C63 = { isa = PBXBuildFile; fileRef = 313CFBFD1D1AACA73E605BF8; };
+AA92EB1BDA667DD29722CBAA = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/TikZDrawCore/Model.swift"; sourceTree = "<group>"; };
+BC98142A3D0EA83EE3F70055 = { isa = PBXBuildFile; fileRef = AA92EB1BDA667DD29722CBAA; };
+AE82BEDC8A74AD26E404A2E6 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/TikZDrawCore/TikZExporter.swift"; sourceTree = "<group>"; };
+C6958B1F6BEF4C6370EEEC7B = { isa = PBXBuildFile; fileRef = AE82BEDC8A74AD26E404A2E6; };
+99B8AD82CB135F7E186A702D = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/TikZDrawCore/TikZReader.swift"; sourceTree = "<group>"; };
+69BFBD0F27909CAF8405EA41 = { isa = PBXBuildFile; fileRef = 99B8AD82CB135F7E186A702D; };
+ACD1102F240BA027FC4B9C3F = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/DrawingCanvas.swift"; sourceTree = "<group>"; };
+48539047972F61E7FEFA648F = { isa = PBXBuildFile; fileRef = ACD1102F240BA027FC4B9C3F; };
+7370AF39C996A1E13641EFB7 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/DrawingDocument.swift"; sourceTree = "<group>"; };
+A32FEF6E2EF9A14BE4100E51 = { isa = PBXBuildFile; fileRef = 7370AF39C996A1E13641EFB7; };
+9CD5FF9ED2822A27ADC23F8B = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/DrawingRenderer.swift"; sourceTree = "<group>"; };
+ED993CFF4408057A82F2574C = { isa = PBXBuildFile; fileRef = 9CD5FF9ED2822A27ADC23F8B; };
+C77A8C5273474C6D9EEE8CE2 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/EditorSession.swift"; sourceTree = "<group>"; };
+20433E53F19769EF5099543D = { isa = PBXBuildFile; fileRef = C77A8C5273474C6D9EEE8CE2; };
+4D32745F937DAB470407BC81 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/Main.swift"; sourceTree = "<group>"; };
+67CD61D1F53580DCA193BB4F = { isa = PBXBuildFile; fileRef = 4D32745F937DAB470407BC81; };
+4276F4F34DF8C8C5760B8DB5 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/MathRenderer.swift"; sourceTree = "<group>"; };
+85D35BCD40925D602B968CEA = { isa = PBXBuildFile; fileRef = 4276F4F34DF8C8C5760B8DB5; };
+F318F0F13E8AE964CECDACCD = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/NativeSelfTest.swift"; sourceTree = "<group>"; };
+AAA5F7D37BA25D0E9A10C47B = { isa = PBXBuildFile; fileRef = F318F0F13E8AE964CECDACCD; };
+00B5061CD5B1581128A63FBC = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/WorkspaceView.swift"; sourceTree = "<group>"; };
+AB206314DC8F1EE0FE71C48E = { isa = PBXBuildFile; fileRef = 00B5061CD5B1581128A63FBC; };
+2822310920E4B31BDD7EB9BB = { isa = PBXFileReference; lastKnownFileType = folder; path = "Resources/Samples"; sourceTree = "<group>"; };
+A5B7ED17B6D10FA7C2F3B12A = { isa = PBXBuildFile; fileRef = 2822310920E4B31BDD7EB9BB; };
+6B77FF5A037462EE474F394F = { isa = PBXFileReference; lastKnownFileType = image.icns; path = "Resources/AppIcon.icns"; sourceTree = "<group>"; };
+F686A6D7936CDAE052F2081E = { isa = PBXBuildFile; fileRef = 6B77FF5A037462EE474F394F; };
+38A007151ABE87CC01A5B6E9 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = "TikZ Draw.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+FBDC4F23F93125BBEEAE800C = { isa = PBXGroup; children = (313CFBFD1D1AACA73E605BF8,38A007151ABE87CC01A5B6E9); name = Products; sourceTree = "<group>"; };
+B28B7AF69320201D1CF206EB = { isa = PBXGroup; children = (AA92EB1BDA667DD29722CBAA,AE82BEDC8A74AD26E404A2E6,99B8AD82CB135F7E186A702D,ACD1102F240BA027FC4B9C3F,7370AF39C996A1E13641EFB7,9CD5FF9ED2822A27ADC23F8B,C77A8C5273474C6D9EEE8CE2,4D32745F937DAB470407BC81,4276F4F34DF8C8C5760B8DB5,F318F0F13E8AE964CECDACCD,00B5061CD5B1581128A63FBC,2822310920E4B31BDD7EB9BB,6B77FF5A037462EE474F394F,FBDC4F23F93125BBEEAE800C); sourceTree = "<group>"; };
+BCE16DD0260827ECF338C787 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AFAE7261EF73B9A2C4BC3C63,BC98142A3D0EA83EE3F70055,C6958B1F6BEF4C6370EEEC7B,69BFBD0F27909CAF8405EA41,48539047972F61E7FEFA648F,A32FEF6E2EF9A14BE4100E51,ED993CFF4408057A82F2574C,20433E53F19769EF5099543D,67CD61D1F53580DCA193BB4F,85D35BCD40925D602B968CEA,AAA5F7D37BA25D0E9A10C47B,AB206314DC8F1EE0FE71C48E); runOnlyForDeploymentPostprocessing = 0; };
+0189424A5A60FED329FA868E = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A5B7ED17B6D10FA7C2F3B12A,F686A6D7936CDAE052F2081E); runOnlyForDeploymentPostprocessing = 0; };
+7561BFB015D8F536760CB671 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+ED8772ADEC3A6C25161BC957 = { isa = XCBuildConfiguration; name = Debug; buildSettings = { MACOSX_DEPLOYMENT_TARGET = 13.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; SWIFT_STRICT_CONCURRENCY = targeted; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; }; };
+4D8F54E7CBAF670D9F6C230D = { isa = XCBuildConfiguration; name = Debug; buildSettings = { PRODUCT_NAME = "TikZ Draw"; PRODUCT_MODULE_NAME = TikZDrawNative; PRODUCT_BUNDLE_IDENTIFIER = jp.tetsuosnd.tikzdraw.native; INFOPLIST_FILE = Resources/Info.plist; GENERATE_INFOPLIST_FILE = NO; CODE_SIGN_STYLE = Manual; CODE_SIGN_IDENTITY = "-"; ENABLE_HARDENED_RUNTIME = YES; ENABLE_APP_SANDBOX = NO; COMBINE_HIDPI_IMAGES = YES; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks"; SWIFT_EMIT_LOC_STRINGS = NO; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; }; };
+00F209874A1F7309F6DCEAA7 = { isa = XCBuildConfiguration; name = Release; buildSettings = { MACOSX_DEPLOYMENT_TARGET = 13.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; SWIFT_STRICT_CONCURRENCY = targeted; SWIFT_OPTIMIZATION_LEVEL = "-O"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; }; };
+1A6EFC2CD0AF63DD14BE0438 = { isa = XCBuildConfiguration; name = Release; buildSettings = { PRODUCT_NAME = "TikZ Draw"; PRODUCT_MODULE_NAME = TikZDrawNative; PRODUCT_BUNDLE_IDENTIFIER = jp.tetsuosnd.tikzdraw.native; INFOPLIST_FILE = Resources/Info.plist; GENERATE_INFOPLIST_FILE = NO; CODE_SIGN_STYLE = Manual; CODE_SIGN_IDENTITY = "-"; ENABLE_HARDENED_RUNTIME = YES; ENABLE_APP_SANDBOX = NO; COMBINE_HIDPI_IMAGES = YES; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks"; SWIFT_EMIT_LOC_STRINGS = NO;  }; };
+640DC9EFD529235A8D9E2727 = { isa = XCConfigurationList; buildConfigurations = (ED8772ADEC3A6C25161BC957,00F209874A1F7309F6DCEAA7); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+976B52545947CA66FD9EF2A4 = { isa = XCConfigurationList; buildConfigurations = (4D8F54E7CBAF670D9F6C230D,1A6EFC2CD0AF63DD14BE0438); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+0E8A3AD980EC179856012B7E = { isa = PBXNativeTarget; buildConfigurationList = 976B52545947CA66FD9EF2A4; buildPhases = (BCE16DD0260827ECF338C787,7561BFB015D8F536760CB671,0189424A5A60FED329FA868E); buildRules = (); dependencies = (); name = TikZDrawNative; productName = "TikZ Draw"; productReference = 38A007151ABE87CC01A5B6E9; productType = "com.apple.product-type.application"; };
+98F54143AB4E86B28C3AFEE0 = { isa = PBXProject; attributes = { LastUpgradeCheck = 2700; }; buildConfigurationList = 640DC9EFD529235A8D9E2727; compatibilityVersion = "Xcode 14.0"; developmentRegion = ja; hasScannedForEncodings = 0; knownRegions = (ja,en,Base); mainGroup = B28B7AF69320201D1CF206EB; productRefGroup = FBDC4F23F93125BBEEAE800C; projectDirPath = ""; projectRoot = ""; targets = (0E8A3AD980EC179856012B7E); };
+}; rootObject = 98F54143AB4E86B28C3AFEE0; }
