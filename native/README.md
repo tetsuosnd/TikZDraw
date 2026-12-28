@@ -34,7 +34,7 @@ native/scripts/test.sh
 ```
 
 操作検査は作業領域外のウインドウを使います。設定・クリップボード・復旧ドラフトは検査用に分離しています。
-数式のPDF検査には `/Library/TeX/texbin` のpdfLaTeXが必要です。
+数式のPDF検査には `/Library/TeX/texbin` のpdfLaTeX・LuaLaTeXとluatexjaが必要です。
 結果と画面画像は `test-output/native-integration/` に生成します。
 Xcodeでコア検査だけを実行する場合は、`Package.swift` を別途開いてテストできます。
 

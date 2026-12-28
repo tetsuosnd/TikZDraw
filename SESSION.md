@@ -10,6 +10,9 @@ v0.4.0 Nativeを実装した。Xcode 27.3、Swift、SwiftUI、AppKit、Core Grap
 署名とビルド元の実行ファイルのSHA-256一致を確認した。インストール全体は7.794秒。
 ルートのMakefileから再実行でき、保存先はAPPLICATIONS_DIRで変更できる。
 
+GitHubのREADMEをネイティブ版向けに整理した。ダウンロード版とmake installを冒頭に置き、
+TeXが必要な機能、下書きの保存、専門パレット、Makefileの開発コマンドを案内する。
+
 ## 承認された移行範囲
 
 通常図形、制御点、複数選択、グリッド吸着、ハッチ、文字・数式、Undo/Redo、
