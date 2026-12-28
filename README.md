@@ -40,14 +40,14 @@ cd TikZDraw
 make install
 ```
 
-インストール先は `/Applications/TikzDraw.app` です。
+デフォルトのインストール先は `~/Applications/TikzDraw.app` です。
 既存のアプリを更新する場合は、アプリを終了してから実行してください。
 同じbundle IDの旧版は退避して保持します。
 
-自分のユーザーだけにインストールする場合は、保存先を指定できます。
+全ユーザー共有の「アプリケーション」フォルダへインストールする場合は、保存先を指定します。
 
 ```sh
-make install APPLICATIONS_DIR="$HOME/Applications"
+make install APPLICATIONS_DIR=/Applications
 ```
 
 ## TeX環境が必要な機能
@@ -171,7 +171,7 @@ WinTpic形式の読込・変換は未対応です。
 | コマンド       | 内容・出力先                                           |
 | -------------- | ------------------------------------------------------ |
 | `make build`   | Release版を `dist/TikzDraw.app` に生成                 |
-| `make install` | ビルド後、`/Applications/TikzDraw.app` に配置          |
+| `make install` | ビルド後、`~/Applications/TikzDraw.app` に配置         |
 | `make test`    | Swiftの互換性検査・Releaseビルド・実アプリの操作検査   |
 | `make package` | `dist/native-release/` に配布用ZIPとチェックサムを生成 |
 

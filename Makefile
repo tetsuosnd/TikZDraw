@@ -1,4 +1,4 @@
-APPLICATIONS_DIR ?= /Applications
+APPLICATIONS_DIR ?= $(HOME)/Applications
 
 .PHONY: all build install test package
 

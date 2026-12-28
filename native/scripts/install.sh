@@ -2,7 +2,7 @@
 set -euo pipefail
 native_root="$(cd "$(dirname "$0")/.." && pwd)"
 project_root="$(cd "$native_root/.." && pwd)"
-applications_dir="${1:-/Applications}"
+applications_dir="${1:-$HOME/Applications}"
 source_app="$project_root/dist/TikzDraw.app"
 target_app="$applications_dir/TikzDraw.app"
 legacy_app="$applications_dir/TikZ Draw Native.app"

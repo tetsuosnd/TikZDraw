@@ -21,7 +21,7 @@ Xcodeでアイコンを更新する場合は、先に `native/scripts/update-ico
 スクリプトはXcode.appのDeveloperディレクトリをコマンド内で指定するため、システムのxcode-select設定を変えません。
 
 リポジトリのルートで `make install` を実行すると、Releaseビルド後に
-`/Applications/TikzDraw.app` へインストールします。
+`~/Applications/TikzDraw.app` へインストールします。
 保存先は `APPLICATIONS_DIR` で指定できます。既存アプリは終了してから更新します。
 署名を検証したコピーを配置し、同じbundle IDの旧版があれば退避して保持します。
 
