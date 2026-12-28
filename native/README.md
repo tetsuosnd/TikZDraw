@@ -18,6 +18,11 @@ native/scripts/build.sh
 `dist/TikZ Draw Native.app` を生成します。Apple Silicon向けです。
 スクリプトはXcode.appのDeveloperディレクトリをコマンド内で指定するため、システムのxcode-select設定を変えません。
 
+リポジトリのルートで `make install` を実行すると、Releaseビルド後に
+`/Applications/TikZ Draw Native.app` へインストールします。
+保存先は `APPLICATIONS_DIR` で指定できます。既存アプリは終了してから更新します。
+署名を検証したコピーを配置し、同じbundle IDの旧版があれば退避して保持します。
+
 ## 検証
 
 ```sh

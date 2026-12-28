@@ -128,6 +128,15 @@ native/scripts/build.sh
 
 `dist/TikZ Draw Native.app` を生成します。ビルドや実行にNode.jsは不要です。
 
+このMacの「アプリケーション」フォルダへインストールする場合は、リポジトリのルートで実行します。
+
+```sh
+make install
+```
+
+`/Applications/TikZ Draw Native.app` へインストールします。既存の同アプリを更新する場合は先に終了してください。
+保存先は `make install APPLICATIONS_DIR="$HOME/Applications"` のように変更できます。
+
 `dist/` と `node_modules/` は Git 管理の対象外です。
 配布用アプリは [GitHub Releases](https://github.com/tetsuosnd/TikZDraw/releases) に添付しています。
 

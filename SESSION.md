@@ -6,6 +6,10 @@ v0.4.0 Nativeを実装した。Xcode 27.3、Swift、SwiftUI、AppKit、Core Grap
 配布先は https://github.com/tetsuosnd/TikZDraw/releases/tag/v0.4.0 。
 対象はApple Silicon、macOS 13以降。ad-hoc署名で、Developer ID署名・公証は未実施。
 
+このMacでは `make install` を実行し、`/Applications/TikZ Draw Native.app` へv0.4.0をインストール済み。
+署名とビルド元の実行ファイルのSHA-256一致を確認した。インストール全体は7.794秒。
+ルートのMakefileから再実行でき、保存先はAPPLICATIONS_DIRで変更できる。
+
 ## 承認された移行範囲
 
 通常図形、制御点、複数選択、グリッド吸着、ハッチ、文字・数式、Undo/Redo、

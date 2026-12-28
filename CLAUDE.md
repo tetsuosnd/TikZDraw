@@ -7,6 +7,7 @@ Swift / SwiftUI / AppKit / Core Graphics のmacOSネイティブ作図アプリ�
 
 `native/TikZDraw.xcodeproj` をXcodeで開き、Scheme「TikZDrawNative」を実行する。
 `native/scripts/build.sh` で `dist/TikZ Draw Native.app` を生成する。
+ルートで `make install` を実行すると `/Applications/TikZ Draw Native.app` へインストールする。
 開発環境はXcode 27.3、対象はmacOS 13以降のApple Silicon。
 Xcodeの選択はコマンド内のDEVELOPER_DIRで行い、システムのxcode-select設定を変えない。
 
