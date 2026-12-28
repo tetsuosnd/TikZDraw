@@ -1,3 +1,5 @@
+<img src="assets/native-icon.png" width="96" height="96" alt="TikZ Drawのアイコン">
+
 # TikZ Draw
 
 **マウスで図を描き、LaTeX原稿で使えるTikZソースへ。**
@@ -7,7 +9,7 @@ WinTpicのような操作感で作図する、macOSネイティブのドロー�
 対応するTikZ / TeXソースを読み込んで図形として編集できます。
 v0.4.0からSwift・SwiftUI・AppKit・Core Graphicsによる実装になりました。
 
-[ダウンロード](https://github.com/tetsuosnd/TikZDraw/releases/tag/v0.4.0) ·
+[ダウンロード](https://github.com/tetsuosnd/TikZDraw/releases/tag/v0.4.1) ·
 [インストール](#インストール) · [作図例](examples/) · [Xcodeで開発](native/README.md)
 
 ![TikZ Draw Native：ハッチ・プロパティ・TikZソースの編集画面](assets/native-hatches.png)
@@ -16,12 +18,12 @@ v0.4.0からSwift・SwiftUI・AppKit・Core Graphicsによる実装になりま�
 
 ### アプリをダウンロードする
 
-**[v0.4.0 Native / macOS arm64 をダウンロード](https://github.com/tetsuosnd/TikZDraw/releases/download/v0.4.0/TikZ-Draw-0.4.0-macOS-arm64.zip)**
+**[v0.4.1 Native / macOS arm64 をダウンロード](https://github.com/tetsuosnd/TikZDraw/releases/download/v0.4.1/TikZ-Draw-0.4.1-macOS-arm64.zip)**
 
 対応環境は **Apple Silicon（M1以降）、macOS 13以降** です。
 ZIPを展開し、`TikZ Draw Native.app` を「アプリケーション」フォルダへ移して開いてください。
 XcodeやNode.jsは不要です。チェックサムは同じReleaseの
-[SHA256SUMS.txt](https://github.com/tetsuosnd/TikZDraw/releases/download/v0.4.0/SHA256SUMS.txt) にあります。
+[SHA256SUMS.txt](https://github.com/tetsuosnd/TikZDraw/releases/download/v0.4.1/SHA256SUMS.txt) にあります。
 
 配布版はad-hoc署名で、Developer ID署名・Appleの公証は未実施です。
 ダウンロードしたアプリの初回起動時に、macOSが起動を制限する場合があります。

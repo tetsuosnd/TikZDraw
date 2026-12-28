@@ -16,6 +16,8 @@ native/scripts/build.sh
 ```
 
 `dist/TikZ Draw Native.app` を生成します。Apple Silicon向けです。
+アイコンの原画は `assets/native-icon.png` で、ビルド時にmacOS用の `AppIcon.icns` を生成します。
+Xcodeでアイコンを更新する場合は、先に `native/scripts/update-icon.sh` を実行してください。
 スクリプトはXcode.appのDeveloperディレクトリをコマンド内で指定するため、システムのxcode-select設定を変えません。
 
 リポジトリのルートで `make install` を実行すると、Releaseビルド後に

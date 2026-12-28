@@ -1,5 +1,10 @@
 # 現在状態（2026-12-28）
 
+v0.4.1では、ユーザーが選択したA案（ベジェ曲線と制御点）をアプリアイコンに採用した。
+原画はassets/native-icon.png。ビルド時に標準サイズのICNSを生成する。
+配布先は https://github.com/tetsuosnd/TikZDraw/releases/tag/v0.4.1 。
+以下の機能検査はv0.4.0で実施した記録で、v0.4.1はアイコン・ビルド・署名・インストールを確認した。
+
 v0.4.0 Nativeを実装した。Xcode 27.3、Swift、SwiftUI、AppKit、Core Graphics。
 `native/TikZDraw.xcodeproj` のScheme「TikZDrawNative」を実行する。
 `native/scripts/build.sh` で `dist/TikZ Draw Native.app` を生成する。
